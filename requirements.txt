@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+sqlalchemy
+python-multipart
+numpy
+pandas
+scikit-learn
+pillow
