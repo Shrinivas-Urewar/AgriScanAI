@@ -1,0 +1,93 @@
+{
+  "job_id": "230949cbb658",
+  "input_filename": "68.png",
+  "image_dimensions": {
+    "width": 2842,
+    "height": 707
+  },
+  "plant_summary": {
+    "plant_count": 89,
+    "mean_confidence": 0.7022171817468793,
+    "min_confidence": 0.4147297143936157,
+    "max_confidence": 0.8313189148902893,
+    "note": "Count is the number of model detections after tile-level deduplication; missed or false detections may affect it."
+  },
+  "row_summary": [
+    {
+      "row_id": 1,
+      "detected_plants": 45,
+      "row_slope": -0.019973166311942403,
+      "typical_spacing_px": 47.565970630102015,
+      "candidate_intervals": 2,
+      "uncertain_long_intervals": 0,
+      "status": "Heuristic; requires validation"
+    },
+    {
+      "row_id": 2,
+      "detected_plants": 44,
+      "row_slope": -0.0238988622854536,
+      "typical_spacing_px": 52.48354042711554,
+      "candidate_intervals": 1,
+      "uncertain_long_intervals": 0,
+      "status": "Heuristic; requires validation"
+    }
+  ],
+  "candidate_gaps": [
+    {
+      "row_id": 1,
+      "left_x_px": 708.5251770019531,
+      "left_y_px": 184.22970581054688,
+      "right_x_px": 843.4042358398438,
+      "right_y_px": 186.38775634765625,
+      "gap_distance_px": 134.80906890298445,
+      "typical_spacing_px": 47.565970630102015,
+      "distance_ratio": 2.834149437448268,
+      "estimated_missing_positions": 2,
+      "review_status": "CANDIDATE - inspect original image",
+      "review_priority": "candidate_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 1,
+      "left_x_px": 1987.2228393554688,
+      "left_y_px": 161.89447021484375,
+      "right_x_px": 2107.2529296875,
+      "right_y_px": 152.40235900878906,
+      "gap_distance_px": 120.19570555985933,
+      "typical_spacing_px": 47.565970630102015,
+      "distance_ratio": 2.526926371261596,
+      "estimated_missing_positions": 2,
+      "review_status": "CANDIDATE - inspect original image",
+      "review_priority": "candidate_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 2,
+      "left_x_px": 546.0026550292969,
+      "left_y_px": 513.5818481445312,
+      "right_x_px": 652.3905029296875,
+      "right_y_px": 516.9053955078125,
+      "gap_distance_px": 106.27807257301777,
+      "typical_spacing_px": 52.48354042711554,
+      "distance_ratio": 2.0249791021740857,
+      "estimated_missing_positions": 1,
+      "review_status": "CANDIDATE - inspect original image",
+      "review_priority": "candidate_manual_review",
+      "severity": "not_assessed"
+    }
+  ],
+  "warnings": [
+    "Gap intervals are heuristic candidates, not confirmed missing plants.",
+    "Spacing is measured in image pixels; no ground sampling distance or georeferencing is applied.",
+    "Missed plant detections can create false gap candidates.",
+    "Current method is intended for mostly horizontal, parallel rows."
+  ],
+  "annotated_image_url": "/results/230949cbb658/annotated.jpg",
+  "reports": {
+    "plants_csv": "/results/230949cbb658/plants.csv",
+    "rows_csv": "/results/230949cbb658/rows.csv",
+    "candidate_gaps_csv": "/results/230949cbb658/candidate_gaps.csv",
+    "json": "/results/230949cbb658/report.json"
+  },
+  "created_at": "2026-10-23T07:35:02+00:00"
+}

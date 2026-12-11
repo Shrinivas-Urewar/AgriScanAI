@@ -1,0 +1,44 @@
+.soil-page { max-width:1440px; margin:0 auto; padding:33px 38px 50px; }
+.soil-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:24px; }
+.soil-heading h1 { margin:8px 0 7px; font:800 29px Manrope,sans-serif; letter-spacing:-1.1px; }
+.soil-heading p { color:#79837b; font-size:13px; margin:0; }
+.soil-api-status { display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid #e4e9e2; border-radius:100px; background:#fff; color:#717d73; font-size:11px; text-transform:capitalize; }
+.soil-api-status span { width:7px;height:7px;border-radius:50%;background:#d6a044; }
+.soil-api-status.online { color:#267343;background:#eff8f0;border-color:#d8eadb; }
+.soil-api-status.online span { background:#42a66b; }
+.soil-api-status.offline { color:#a53e34;background:#fff0ee;border-color:#f0d5d1; }
+.soil-api-status.offline span { background:#c85f52; }
+.soil-notice { display:flex; flex-direction:column; gap:5px; background:#fbf7ec; border:1px solid #f0e6c9; border-radius:11px; padding:15px 17px; margin-bottom:20px; }
+.soil-notice strong { color:#765b25; font:700 12px Manrope,sans-serif; }
+.soil-notice p { color:#8c7b56; font-size:10px; line-height:1.6; margin:0; }
+.soil-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+.soil-field { display:grid; gap:7px; margin-bottom:16px; }
+.soil-field label { color:#354238; font-size:11px; font-weight:700; }
+.soil-field input,.soil-field select,.soil-field textarea { width:100%; padding:11px 12px; border:1px solid #dfe6de; border-radius:8px; outline:none; color:#2c3b30; background:#fff; font:inherit; font-size:11px; }
+.soil-field input:focus,.soil-field select:focus,.soil-field textarea:focus { border-color:#7caa85; box-shadow:0 0 0 3px #eaf4e9; }
+.soil-field small { color:#89948b; font-size:10px; line-height:1.5; }
+.soil-nutrient-field { padding:12px 0; border-bottom:1px solid #edf0eb; }
+.soil-nutrient-field:last-of-type { border-bottom:0; }
+.soil-helper { margin:9px 0 0; color:#a56a14; font-size:10px; }
+.soil-results { display:grid; gap:17px; margin-top:28px; }
+.soil-results-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.soil-results-heading h2 { font:800 22px Manrope,sans-serif; margin:6px 0 0; }
+.soil-summary { padding:17px 19px; background:#eaf4e9; border:1px solid #dcebdd; border-radius:11px; }
+.soil-summary strong { font:700 12px Manrope,sans-serif; color:#285e38; }
+.soil-summary p { color:#57705b; font-size:11px; line-height:1.7; margin:6px 0 0; }
+.soil-observation-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.soil-observation-card h3 { font:700 13px Manrope,sans-serif; margin:0; }
+.soil-observation-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.soil-observation-value { padding:5px 7px; border-radius:5px; background:#f1f4ef; color:#4b654f; font-size:10px; font-weight:700; text-align:right; }
+.soil-classification { display:inline-block; margin-top:11px; padding:5px 7px; border-radius:5px; background:#eef4ec; color:#4c704f; font-size:9px; }
+.soil-observation-card p { color:#657167; font-size:11px; line-height:1.7; margin:12px 0 0; }
+.soil-missing { padding:13px 15px; border:1px solid #f0e6c9; background:#fffaf0; border-radius:9px; }
+.soil-missing strong { color:#8c641e; font-size:11px; }
+.soil-missing p { color:#8e7c57; font-size:10px; line-height:1.6; margin:5px 0 0; }
+.soil-disclaimer { padding:15px 17px; background:#fffaf0; border:1px solid #f0e4c8; border-radius:10px; }
+.soil-disclaimer strong { color:#8c641e; font-size:11px; }
+.soil-disclaimer ul { margin:8px 0 0; padding-left:18px; color:#8e7c57; font-size:10px; line-height:1.8; }
+.soil-sources { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.soil-sources a { color:#286842; border:1px solid #e4e9e2; background:#fff; padding:7px 9px; border-radius:6px; font-size:10px; }
+@media(max-width:1100px){.soil-page{padding:28px 24px 40px}.soil-form-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.soil-page{padding:24px 14px 35px}.soil-heading,.soil-results-heading{flex-direction:column}.soil-heading h1{font-size:25px}.soil-observation-grid{grid-template-columns:1fr}}

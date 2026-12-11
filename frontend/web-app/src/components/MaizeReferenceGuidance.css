@@ -1,0 +1,140 @@
+.maize-reference {
+  margin: 0 0 22px;
+  padding: 21px;
+  border: 1px solid #dce7da;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 8px #203d2705;
+}
+.maize-reference-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+.maize-reference-header h2 {
+  margin: 7px 0 6px;
+  color: #22382a;
+  font: 800 17px Manrope, sans-serif;
+  letter-spacing: -.3px;
+}
+.maize-reference-header p {
+  max-width: 740px;
+  margin: 0;
+  color: #79857b;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.maize-reference-badge {
+  flex: 0 0 auto;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: #fff4df;
+  color: #8c611a;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+.maize-nutrient-targets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.maize-target-card {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 15px;
+  border: 1px solid #e6ece3;
+  border-radius: 10px;
+  background: #f8faf7;
+}
+.maize-target-card span {
+  color: #6f7d71;
+  font-size: 10px;
+}
+.maize-target-card strong {
+  color: #236b43;
+  font: 800 26px Manrope, sans-serif;
+}
+.maize-target-card small {
+  color: #8a968b;
+  font-size: 10px;
+}
+.maize-schedule-wrap { margin-top: 20px; }
+.maize-schedule-wrap h3 {
+  margin: 0 0 10px;
+  color: #314136;
+  font: 700 12px Manrope, sans-serif;
+}
+.maize-schedule-table { overflow-x: auto; }
+.maize-schedule-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+}
+.maize-schedule-table th {
+  padding: 10px;
+  text-align: left;
+  white-space: nowrap;
+  color: #708072;
+  border-bottom: 1px solid #dfe7dd;
+  background: #f7f9f5;
+}
+.maize-schedule-table td {
+  padding: 11px 10px;
+  color: #566458;
+  border-bottom: 1px solid #edf0eb;
+  line-height: 1.55;
+  vertical-align: top;
+  min-width: 130px;
+}
+.maize-schedule-table td:first-child {
+  font-weight: 700;
+  color: #344839;
+  min-width: 145px;
+}
+.maize-reference-warning {
+  margin-top: 18px;
+  padding: 13px 14px;
+  border: 1px solid #f0e4c8;
+  border-radius: 9px;
+  background: #fffaf0;
+}
+.maize-reference-warning strong {
+  color: #805c1a;
+  font-size: 11px;
+}
+.maize-reference-warning p {
+  margin: 5px 0 0;
+  color: #897852;
+  font-size: 10px;
+  line-height: 1.75;
+}
+.maize-reference-sources {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid #edf0eb;
+}
+.maize-reference-sources span {
+  color: #8a958b;
+  font-size: 10px;
+  font-weight: 700;
+}
+.maize-reference-sources a {
+  color: #286c43;
+  font-size: 10px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .maize-reference { padding: 16px; }
+  .maize-reference-header { flex-direction: column; }
+  .maize-nutrient-targets { grid-template-columns: 1fr; }
+}

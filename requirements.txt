@@ -1,10 +1,13 @@
+ultralytics
 fastapi
 uvicorn[standard]
-pydantic
-python-dotenv
-sqlalchemy
 python-multipart
+pillow
+opencv-python-headless
 numpy
 pandas
 scikit-learn
-pillow
+pydantic-settings
+pytest
+httpx
+google-genai

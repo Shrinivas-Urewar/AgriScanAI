@@ -1,0 +1,1 @@
+"""AgriScanAI disease module."""

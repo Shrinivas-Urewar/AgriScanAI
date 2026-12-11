@@ -1,0 +1,46 @@
+.fertilizer-page { max-width:1440px; margin:0 auto; padding:33px 38px 50px; }
+.fertilizer-heading { display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:24px; }
+.fertilizer-heading h1 { margin:8px 0 7px; font:800 29px Manrope,sans-serif; letter-spacing:-1.1px; }
+.fertilizer-heading p { color:#79837b; font-size:13px; margin:0; }
+.fertilizer-status { display:flex; align-items:center; gap:8px; padding:8px 12px; border:1px solid #e4e9e2; border-radius:100px; background:#fff; color:#717d73; font-size:11px; text-transform:capitalize; }
+.fertilizer-status span { width:7px;height:7px;border-radius:50%;background:#d6a044; }
+.fertilizer-status.online { color:#267343;background:#eff8f0;border-color:#d8eadb; }
+.fertilizer-status.online span { background:#42a66b; }
+.fertilizer-status.offline { color:#a53e34;background:#fff0ee;border-color:#f0d5d1; }
+.fertilizer-status.offline span { background:#c85f52; }
+.fertilizer-notice { display:flex; align-items:flex-start; gap:12px; background:#fbf7ec; border:1px solid #f0e6c9; border-radius:11px; padding:15px 17px; margin-bottom:20px; }
+.fertilizer-notice-icon { display:grid; place-items:center; width:28px;height:28px; flex:0 0 auto; background:#f4e9c9;color:#8d661e;border-radius:50%;font-weight:800;font-size:13px; }
+.fertilizer-notice strong { color:#765b25; font:700 12px Manrope,sans-serif; }
+.fertilizer-notice p { color:#8c7b56; font-size:10px; line-height:1.6; margin:4px 0 0; }
+.fertilizer-form-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+.fertilizer-field { display:grid; gap:7px; margin-bottom:17px; }
+.fertilizer-field label { color:#354238; font-size:11px; font-weight:700; }
+.fertilizer-field select,.fertilizer-field textarea { width:100%; padding:11px 12px; border:1px solid #dfe6de; border-radius:8px; outline:none; color:#2c3b30; background:#fff; font:inherit; font-size:11px; }
+.fertilizer-field select:focus,.fertilizer-field textarea:focus { border-color:#7caa85; box-shadow:0 0 0 3px #eaf4e9; }
+.fertilizer-field small { color:#89948b; font-size:10px; line-height:1.5; }
+.fertilizer-checkbox label { display:flex;align-items:center;gap:9px;font-weight:500; }
+.fertilizer-checkbox input { accent-color:#236b43; }
+.nutrient-field { padding:13px 0 3px; border-bottom:1px solid #edf0eb; }
+.nutrient-field:last-child { border-bottom:0; margin-bottom:0; }
+.fertilizer-helper { margin:9px 0 0; color:#a56a14; font-size:10px; }
+.fertilizer-results { display:grid; gap:17px; margin-top:28px; }
+.fertilizer-results-heading { display:flex;align-items:center;justify-content:space-between;gap:16px; }
+.fertilizer-results-heading h2 { font:800 22px Manrope,sans-serif;margin:6px 0 0; }
+.fertilizer-summary { padding:17px 19px; background:#eaf4e9; border:1px solid #dcebdd; border-radius:11px; }
+.fertilizer-summary strong { font:700 12px Manrope,sans-serif;color:#285e38; }
+.fertilizer-summary p { color:#57705b;font-size:11px;line-height:1.7;margin:6px 0 0; }
+.fertilizer-guidance-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px; }
+.nutrient-guidance-card h3 { font:700 13px Manrope,sans-serif;margin:0; }
+.nutrient-guidance-top { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+.level-pill { padding:5px 7px;border-radius:5px;font-size:9px;font-weight:700;white-space:nowrap; }
+.level-low { background:#fff0e8;color:#a45530; }
+.level-medium { background:#fff5df;color:#976718; }
+.level-high { background:#edf5ec;color:#286a40; }
+.level-unknown { background:#f1f3ef;color:#768176; }
+.nutrient-guidance-card p { color:#657167;font-size:11px;line-height:1.7;margin:13px 0; }
+.nutrient-guidance-card small { color:#8b968d;font-size:9px;text-transform:capitalize; }
+.fertilizer-disclaimer { padding:15px 17px;background:#fffaf0;border:1px solid #f0e4c8;border-radius:10px; }
+.fertilizer-disclaimer strong { color:#8c641e;font-size:11px; }
+.fertilizer-disclaimer ul { margin:8px 0 0;padding-left:18px;color:#8e7c57;font-size:10px;line-height:1.8; }
+@media(max-width:1100px){.fertilizer-page{padding:28px 24px 40px}.fertilizer-form-grid{grid-template-columns:1fr}}
+@media(max-width:700px){.fertilizer-page{padding:24px 14px 35px}.fertilizer-heading,.fertilizer-results-heading{flex-direction:column}.fertilizer-heading h1{font-size:25px}.fertilizer-guidance-grid{grid-template-columns:1fr}}

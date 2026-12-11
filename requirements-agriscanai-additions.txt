@@ -1,0 +1,13 @@
+ultralytics
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+opencv-python-headless
+numpy
+pandas
+scikit-learn
+pydantic-settings
+pytest
+httpx
+google-genai

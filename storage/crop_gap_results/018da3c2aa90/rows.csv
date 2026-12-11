@@ -1,0 +1,5 @@
+row_id,detected_plants,row_slope,typical_spacing_px,candidate_intervals,uncertain_long_intervals,status
+1,22,0.001498944970268838,7.855372575275865,0,13,Heuristic; requires validation
+2,35,0.009211472221885864,42.59107476143754,6,1,Heuristic; requires validation
+3,4,0.0023283067644081323,,0,0,Insufficient detections for spacing estimate
+4,16,0.004084665927730062,72.13565684907849,4,1,Heuristic; requires validation

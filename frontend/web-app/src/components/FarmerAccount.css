@@ -1,0 +1,13 @@
+.auth-actions { display: flex; gap: 9px; align-items: center; }
+.login-button, .signup-button { border-radius: 8px; padding: 9px 13px; font-size: 11px; font-weight: 700; }
+.login-button { border: 1px solid var(--line); background: #fff; color: var(--green); }
+.signup-button, .account-submit { border: 1px solid var(--green); background: var(--green); color: #fff; }
+.farmer-chip { display: grid; grid-template-columns: 30px auto; column-gap: 8px; text-align: left; border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 6px 10px 6px 6px; }
+.farmer-chip span { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #e2f1df; color: var(--green); font-weight: 800; }
+.farmer-chip b { font-size: 11px; }.farmer-chip small { font-size: 9px; color: var(--muted); }
+.account-backdrop { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 18px; background: #1022178c; }
+.account-dialog { position: relative; width: min(100%, 480px); padding: 29px; border-radius: 15px; background: #fff; box-shadow: 0 20px 70px #10221755; }
+.account-dialog h2 { margin: 7px 0; font: 800 24px Manrope, sans-serif; }.account-dialog > p { color: var(--muted); font-size: 12px; line-height: 1.55; }
+.account-close { position: absolute; top: 12px; right: 15px; border: 0; background: transparent; color: var(--muted); font-size: 26px; }
+.account-form { display: grid; gap: 12px; margin-top: 20px; }.account-form label { display: grid; gap: 5px; font-size: 11px; color: #556057; font-weight: 600; }.account-form input { width: 100%; border: 1px solid #dce4db; border-radius: 7px; padding: 10px; outline-color: var(--green); font-size: 12px; }.account-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }.account-submit { border-radius: 8px; padding: 11px; font-size: 12px; font-weight: 700; }.account-submit:disabled { opacity: .65; }.account-error { color: #9e382e; font-size: 11px; }.account-link { border: 0; display: block; margin: 16px auto 0; background: transparent; color: var(--green); font-size: 11px; }.account-link.danger { color: #a53e34; }
+@media (max-width: 700px) { .account-grid { grid-template-columns: 1fr; }.farmer-chip small { display: none; }.farmer-chip { grid-template-columns: 30px; padding: 5px; }.farmer-chip b { display: none; } }

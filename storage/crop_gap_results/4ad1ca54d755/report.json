@@ -1,0 +1,249 @@
+{
+  "job_id": "4ad1ca54d755",
+  "input_filename": "plot_183_DJI_1884.png",
+  "image_dimensions": {
+    "width": 2402,
+    "height": 1288
+  },
+  "plant_summary": {
+    "plant_count": 55,
+    "mean_confidence": 0.48608232303099197,
+    "min_confidence": 0.4019303023815155,
+    "max_confidence": 0.7126723527908325,
+    "note": "Count is the number of model detections after tile-level deduplication; missed or false detections may affect it."
+  },
+  "row_summary": [
+    {
+      "row_id": 1,
+      "detected_plants": 14,
+      "row_slope": -0.0018837976951760602,
+      "typical_spacing_px": 93.99019333951384,
+      "candidate_intervals": 3,
+      "uncertain_long_intervals": 1,
+      "status": "Heuristic; requires validation"
+    },
+    {
+      "row_id": 2,
+      "detected_plants": 13,
+      "row_slope": -0.010885227104407385,
+      "typical_spacing_px": 58.7761533816157,
+      "candidate_intervals": 1,
+      "uncertain_long_intervals": 1,
+      "status": "Heuristic; requires validation"
+    },
+    {
+      "row_id": 3,
+      "detected_plants": 9,
+      "row_slope": -0.0010781197604815996,
+      "typical_spacing_px": 75.93852793430096,
+      "candidate_intervals": 2,
+      "uncertain_long_intervals": 2,
+      "status": "Heuristic; requires validation"
+    },
+    {
+      "row_id": 4,
+      "detected_plants": 19,
+      "row_slope": -0.002024084346021892,
+      "typical_spacing_px": 66.32396769887805,
+      "candidate_intervals": 2,
+      "uncertain_long_intervals": 1,
+      "status": "Heuristic; requires validation"
+    }
+  ],
+  "candidate_gaps": [
+    {
+      "row_id": 1,
+      "left_x_px": 580.361328125,
+      "left_y_px": 202.75808715820312,
+      "right_x_px": 780.6329956054688,
+      "right_y_px": 182.96640014648438,
+      "gap_distance_px": 200.3085955982291,
+      "typical_spacing_px": 93.99019333951384,
+      "distance_ratio": 2.1311648426412866,
+      "estimated_missing_positions": 1,
+      "review_status": "CANDIDATE - inspect original image",
+      "review_priority": "candidate_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 1,
+      "left_x_px": 848.7322387695312,
+      "left_y_px": 185.23764038085938,
+      "right_x_px": 1046.1607666015625,
+      "right_y_px": 172.5674285888672,
+      "gap_distance_px": 197.4520455996926,
+      "typical_spacing_px": 93.99019333951384,
+      "distance_ratio": 2.100772842188452,
+      "estimated_missing_positions": 1,
+      "review_status": "CANDIDATE - inspect original image",
+      "review_priority": "candidate_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 1,
+      "left_x_px": 1146.9453735351562,
+      "left_y_px": 182.8751983642578,
+      "right_x_px": 1339.9273681640625,
+      "right_y_px": 185.949951171875,
+      "gap_distance_px": 192.975860010843,
+      "typical_spacing_px": 93.99019333951384,
+      "distance_ratio": 2.0531488781363665,
+      "estimated_missing_positions": 1,
+      "review_status": "CANDIDATE - inspect original image",
+      "review_priority": "candidate_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 1,
+      "left_x_px": 1339.9273681640625,
+      "left_y_px": 185.949951171875,
+      "right_x_px": 1762.6090698242188,
+      "right_y_px": 175.67269897460938,
+      "gap_distance_px": 422.7003119078447,
+      "typical_spacing_px": 93.99019333951384,
+      "distance_ratio": 4.497281012934568,
+      "estimated_missing_positions": 3,
+      "review_status": "UNCERTAIN - very long interval; manual review",
+      "review_priority": "uncertain_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 2,
+      "left_x_px": 223.6404571533203,
+      "left_y_px": 513.3310394287109,
+      "right_x_px": 847.8796081542969,
+      "right_y_px": 504.1658020019531,
+      "gap_distance_px": 624.30193159095,
+      "typical_spacing_px": 58.7761533816157,
+      "distance_ratio": 10.621687464600605,
+      "estimated_missing_positions": 10,
+      "review_status": "UNCERTAIN - very long interval; manual review",
+      "review_priority": "uncertain_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 2,
+      "left_x_px": 1514.1307373046875,
+      "left_y_px": 491.927978515625,
+      "right_x_px": 1706.1925659179688,
+      "right_y_px": 502.88299560546875,
+      "gap_distance_px": 191.9312103122786,
+      "typical_spacing_px": 58.7761533816157,
+      "distance_ratio": 3.265460552787924,
+      "estimated_missing_positions": 2,
+      "review_status": "CANDIDATE - inspect original image",
+      "review_priority": "candidate_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 3,
+      "left_x_px": 233.57803344726562,
+      "left_y_px": 818.8583374023438,
+      "right_x_px": 406.55059814453125,
+      "right_y_px": 828.7702331542969,
+      "gap_distance_px": 172.96177796623255,
+      "typical_spacing_px": 75.93852793430096,
+      "distance_ratio": 2.277655133318785,
+      "estimated_missing_positions": 1,
+      "review_status": "CANDIDATE - inspect original image",
+      "review_priority": "candidate_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 3,
+      "left_x_px": 406.55059814453125,
+      "left_y_px": 828.7702331542969,
+      "right_x_px": 866.75732421875,
+      "right_y_px": 807.0736999511719,
+      "gap_distance_px": 460.22985006318436,
+      "typical_spacing_px": 75.93852793430096,
+      "distance_ratio": 6.060557961583838,
+      "estimated_missing_positions": 5,
+      "review_status": "UNCERTAIN - very long interval; manual review",
+      "review_priority": "uncertain_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 3,
+      "left_x_px": 914.4284057617188,
+      "left_y_px": 815.7133178710938,
+      "right_x_px": 1642.6712646484375,
+      "right_y_px": 812.6130981445312,
+      "gap_distance_px": 728.2457780595845,
+      "typical_spacing_px": 75.93852793430096,
+      "distance_ratio": 9.589938044224851,
+      "estimated_missing_positions": 9,
+      "review_status": "UNCERTAIN - very long interval; manual review",
+      "review_priority": "uncertain_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 3,
+      "left_x_px": 1642.6712646484375,
+      "left_y_px": 812.6130981445312,
+      "right_x_px": 1895.6915893554688,
+      "right_y_px": 818.6183166503906,
+      "gap_distance_px": 253.0137033180822,
+      "typical_spacing_px": 75.93852793430096,
+      "distance_ratio": 3.331822596521488,
+      "estimated_missing_positions": 2,
+      "review_status": "CANDIDATE - inspect original image",
+      "review_priority": "candidate_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 4,
+      "left_x_px": 1313.55322265625,
+      "left_y_px": 1144.0103759765625,
+      "right_x_px": 1611.2432861328125,
+      "right_y_px": 1140.7525634765625,
+      "gap_distance_px": 297.69604774640584,
+      "typical_spacing_px": 66.32396769887805,
+      "distance_ratio": 4.4885138521566725,
+      "estimated_missing_positions": 3,
+      "review_status": "UNCERTAIN - very long interval; manual review",
+      "review_priority": "uncertain_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 4,
+      "left_x_px": 1611.2432861328125,
+      "left_y_px": 1140.7525634765625,
+      "right_x_px": 1746.3865966796875,
+      "right_y_px": 1141.4638061523438,
+      "gap_distance_px": 135.14159410001525,
+      "typical_spacing_px": 66.32396769887805,
+      "distance_ratio": 2.0375981532585743,
+      "estimated_missing_positions": 1,
+      "review_status": "CANDIDATE - inspect original image",
+      "review_priority": "candidate_manual_review",
+      "severity": "not_assessed"
+    },
+    {
+      "row_id": 4,
+      "left_x_px": 1746.3865966796875,
+      "left_y_px": 1141.4638061523438,
+      "right_x_px": 1880.937744140625,
+      "right_y_px": 1144.4256591796875,
+      "gap_distance_px": 134.54487681124579,
+      "typical_spacing_px": 66.32396769887805,
+      "distance_ratio": 2.028601144945099,
+      "estimated_missing_positions": 1,
+      "review_status": "CANDIDATE - inspect original image",
+      "review_priority": "candidate_manual_review",
+      "severity": "not_assessed"
+    }
+  ],
+  "warnings": [
+    "Gap intervals are heuristic candidates, not confirmed missing plants.",
+    "Spacing is measured in image pixels; no ground sampling distance or georeferencing is applied.",
+    "Missed plant detections can create false gap candidates.",
+    "Current method is intended for mostly horizontal, parallel rows."
+  ],
+  "annotated_image_url": "/results/4ad1ca54d755/annotated.jpg",
+  "reports": {
+    "plants_csv": "/results/4ad1ca54d755/plants.csv",
+    "rows_csv": "/results/4ad1ca54d755/rows.csv",
+    "candidate_gaps_csv": "/results/4ad1ca54d755/candidate_gaps.csv"
+  }
+}

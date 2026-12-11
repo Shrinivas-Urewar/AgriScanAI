@@ -1,0 +1,4 @@
+row_id,left_x_px,left_y_px,right_x_px,right_y_px,gap_distance_px,typical_spacing_px,distance_ratio,estimated_missing_positions,review_status,review_priority,severity
+1,708.5251770019531,184.22970581054688,843.4042358398438,186.38775634765625,134.80906890298445,47.565970630102015,2.834149437448268,2,CANDIDATE - inspect original image,candidate_manual_review,not_assessed
+1,1987.2228393554688,161.89447021484375,2107.2529296875,152.40235900878906,120.19570555985933,47.565970630102015,2.526926371261596,2,CANDIDATE - inspect original image,candidate_manual_review,not_assessed
+2,546.0026550292969,513.5818481445312,652.3905029296875,516.9053955078125,106.27807257301777,52.48354042711554,2.0249791021740857,1,CANDIDATE - inspect original image,candidate_manual_review,not_assessed
