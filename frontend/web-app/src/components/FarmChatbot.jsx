@@ -81,7 +81,7 @@ export default function FarmChatbot() {
               <strong>AgriScanAI Farm Assistant</strong>
               <span>
                 <i className={apiReady ? "is-ready" : health?.status === "api_key_missing" ? "is-warning" : ""} />
-                {apiReady ? "Connected to Gemini" : health?.status === "api_key_missing" ? "Gemini key not configured" : health?.status === "offline" ? "API offline" : "Checking connection…"}
+                {apiReady ? "Groq configured" : health?.status === "api_key_missing" ? "Groq key not configured" : health?.status === "offline" ? "API offline" : "Checking connection…"}
               </span>
             </div>
             <button type="button" className="farm-chat-close" onClick={() => setOpen(false)} aria-label="Close chatbot">×</button>

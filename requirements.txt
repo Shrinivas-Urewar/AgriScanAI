@@ -10,4 +10,4 @@ scikit-learn
 pydantic-settings
 pytest
 httpx
-google-genai
+python-dotenv
