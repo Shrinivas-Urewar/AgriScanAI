@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { getAnalysisHistory, getAnalysisHistoryDetail, resultUrl } from "../services/api.js";
+import { getAnalysisHistory, getAnalysisHistoryDetail, resultUrl, downloadAnalysisReport } from "../services/api.js";
 import "./History.css";
 
 function formatDate(value) {

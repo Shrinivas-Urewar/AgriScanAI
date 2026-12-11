@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { analyzeCropGap, checkApiHealth, resultUrl } from "../services/api.js";
+import { analyzeCropGap, checkApiHealth, resultUrl, downloadAnalysisReport, importColabReport } from "../services/api.js";
 import { registerSystemReport } from "../services/farmChatApi.js";
 
 function MetricCard({ label, value, detail, accent = "" }) {
@@ -17,7 +17,7 @@ function downloadLink(path, label) {
     <a className="download-link" href={resultUrl(path)} target="_blank" rel="noreferrer" key={label}>
       <span className="download-icon">↓</span>
       <span>{label}</span>
-      <span className="download-arrow">↗</span>
+      <span className="download-arrow"> -  -  - </span>
     </a>
   );
 }
@@ -50,6 +50,7 @@ export default function CropGap() {
 
   const rows = result?.row_summary || [];
   const gaps = result?.candidate_gaps || [];
+  const imported = result?.analysis_metadata?.method === "colab_import";
   const plantCount = result?.plant_summary?.plant_count ?? "—";
   const meanConfidence = result?.plant_summary?.mean_confidence;
   const avgConfidence = typeof meanConfidence === "number"
@@ -74,6 +75,21 @@ export default function CropGap() {
       return;
     }
     setFile(nextFile);
+  }
+
+  async function submitColab(event) {
+    event.preventDefault();
+    const files = new FormData(event.currentTarget);
+    setLoading(true);
+    setError("");
+    setResult(null);
+    try {
+      setResult(await importColabReport(files));
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function submit(event) {
@@ -203,7 +219,7 @@ try {
             </div>
             <div className="workflow-item">
               <div className="workflow-icon">02</div>
-              <div><strong>Row grouping</strong><span>Plant centers are grouped into approximate horizontal rows.</span></div>
+              <div><strong>Row grouping</strong><span>RANSAC fits approximate horizontal rows; unsupported detections remain unassigned.</span></div>
             </div>
             <div className="workflow-item">
               <div className="workflow-icon">03</div>
@@ -221,12 +237,14 @@ try {
         </section>
       </div>
 
+     
+
       {result && (
         <section className="results-section">
           <div className="results-heading">
             <div>
               <div className="section-kicker">ANALYSIS COMPLETE</div>
-              <h2>Field analysis results</h2>
+              <h2>{imported ? "Imported Colab results" : "Field analysis results"}</h2>
               <p>Job ID: <code>{result.job_id}</code> · {result.input_filename}</p>
             </div>
             <span className="result-status"><span className="status-indicator" /> Complete</span>
@@ -235,24 +253,30 @@ try {
           <div className="metrics-grid">
             <MetricCard label="Detected plants" value={plantCount} detail="Unique model detections" accent="metric-green" />
             <MetricCard label="Rows analyzed" value={rows.length} detail="Detected row groups" />
-            <MetricCard label="Candidate intervals" value={gaps.length} detail="Require visual review" accent="metric-amber" />
+            <MetricCard label={imported ? "Candidate locations" : "Candidate intervals"} value={gaps.length} detail="Require visual review" accent="metric-amber" />
             <MetricCard label="Mean confidence" value={avgConfidence} detail="Across plant detections" />
           </div>
 
-          <div className="panel annotated-panel">
+          <div className="method-note">
+            <strong>Preliminary screening  -  validation required</strong>
+            <p>Unassigned detections: {result.analysis_metadata?.unassigned_detection_count ?? "Not recorded"}.</p>
+            {(result.warnings || []).map((warning) => <p key={warning}>{warning}</p>)}
+          </div>
+
+          {!imported && <div className="panel annotated-panel">
             <div className="panel-heading">
               <div>
                 <h2>Annotated UAV image</h2>
                 <p>Blue boxes indicate detected plants; colored lines indicate candidate or uncertain intervals.</p>
               </div>
-              {annotatedUrl && <a className="small-link" href={annotatedUrl} target="_blank" rel="noreferrer">Open full image ↗</a>}
+              {annotatedUrl && <a className="small-link" href={annotatedUrl} target="_blank" rel="noreferrer">Open full image  -  -  - </a>}
             </div>
             {annotatedUrl ? (
               <a href={annotatedUrl} target="_blank" rel="noreferrer" className="annotated-image-link">
                 <img src={annotatedUrl} alt="Annotated UAV image showing plant detections and candidate gaps" className="annotated-image" />
               </a>
             ) : <p className="empty-state">No annotated image was returned.</p>}
-          </div>
+          </div>}
 
           <div className="results-grid">
             <section className="panel">
@@ -279,17 +303,18 @@ try {
 
             <section className="panel">
               <div className="panel-heading">
-                <div><h2>Candidate gap intervals</h2><p>All candidates require manual review.</p></div>
+                <div><h2>{imported ? "Candidate gap locations" : "Candidate gap intervals"}</h2><p>All candidates require manual review.</p></div>
               </div>
               {gaps.length ? (
                 <div className="table-wrap">
                   <table>
-                    <thead><tr><th>Row</th><th>Distance (px)</th><th>Ratio</th><th>Missing estimate</th><th>Review</th></tr></thead>
+                    <thead><tr><th>Row</th><th>Location (x, y) px</th><th>Distance (px)</th><th>Ratio</th><th>Unvalidated position estimate</th><th>Review</th></tr></thead>
                     <tbody>{gaps.map((gap, index) => (
                       <tr key={`${gap.row_id}-${gap.left_x_px}-${index}`}>
                         <td>R{gap.row_id}</td>
-                        <td>{Number(gap.gap_distance_px).toFixed(1)}</td>
-                        <td>{Number(gap.distance_ratio).toFixed(2)}×</td>
+                        <td>{Number.isFinite(gap.candidate_x_px) && Number.isFinite(gap.candidate_y_px) ? `${gap.candidate_x_px}, ${gap.candidate_y_px}` : "-"}</td>
+                        <td>{Number.isFinite(gap.gap_distance_px) ? gap.gap_distance_px.toFixed(1) : "-"}</td>
+                        <td>{Number.isFinite(gap.distance_ratio) ? `${gap.distance_ratio.toFixed(2)}x` : "-"}</td>
                         <td>{gap.estimated_missing_positions ?? "—"}</td>
                         <td><span className={`review-badge ${String(gap.review_priority || gap.review_status).includes("uncertain") || String(gap.review_status).includes("UNCERTAIN") ? "uncertain" : "candidate"}`}>{gap.review_priority || gap.review_status || "Review"}</span></td>
                       </tr>
@@ -309,7 +334,7 @@ try {
               {downloadLink(result.reports?.rows_csv, "Row summary CSV")}
               {downloadLink(result.reports?.candidate_gaps_csv, "Candidate gaps CSV")}
               {downloadLink(result.reports?.json, "Complete JSON report")}
-              {downloadLink(`/api/history/${result.job_id}/download`,"Complete report ZIP")}
+              <button type="button" className="download-link" onClick={() => downloadAnalysisReport(result.job_id).catch(err => setError(err.message))}>Complete report ZIP</button>
             </div>
           </section>
 

@@ -40,6 +40,14 @@ export function resultUrl(path) {
   return `${API_BASE_URL}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 
+export async function importColabReport(files) {
+  return parseResponse(await fetch(`${API_BASE_URL}/api/crop-gap/import-colab`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: files,
+  }));
+}
+
 export async function getAnalysisHistory({ limit = 50, offset = 0 } = {}) {
   const response = await fetch(`${API_BASE_URL}/api/history?limit=${limit}&offset=${offset}`, { headers: authHeaders() });
   if (!response.ok) {
@@ -61,3 +69,16 @@ export async function getAnalysisHistoryDetail(jobId) {
 }
 
 export { API_BASE_URL };
+
+export async function downloadAnalysisReport(jobId) {
+  const response = await fetch(`${API_BASE_URL}/api/history/${encodeURIComponent(jobId)}/download`, { headers: authHeaders() });
+  if (!response.ok) throw new Error(await readError(response));
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `AgriScanAI_report_${jobId}.zip`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

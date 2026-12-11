@@ -1,8 +1,9 @@
 from __future__ import annotations
 from fastapi.middleware.cors import CORSMiddleware
 import json
-import shutil
+import numpy as np
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 import io
 import zipfile
@@ -155,6 +156,82 @@ def download_analysis_report(job_id: str, farmer: dict = Depends(current_farmer)
         },
     )
 
+@app.post("/api/crop-gap/import-colab")
+async def import_colab(plants: UploadFile = File(...), gaps: UploadFile = File(...), farmer: dict = Depends(current_farmer)):
+    async def read_csv(upload, required):
+        content = await upload.read(MAX_UPLOAD_BYTES + 1)
+        if len(content) > MAX_UPLOAD_BYTES:
+            raise HTTPException(413, "CSV exceeds 30 MB.")
+        table = pd.read_csv(
+            io.BytesIO(content), dtype={"row_id": "string", "plant_id": "string"},
+            float_precision="round_trip", index_col=False,
+        )
+        missing = set(required) - set(table)
+        if missing:
+            raise ValueError("Missing columns: " + ", ".join(sorted(missing)))
+        return table[required].copy()
+
+    try:
+        points = await read_csv(plants, ["plant_id", "x_center", "y_center", "confidence", "row_id"])
+        candidates = await read_csv(gaps, ["row_id", "candidate_x_px", "candidate_y_px"])
+        for table, columns in [(points, ["x_center", "y_center", "confidence"]), (candidates, ["candidate_x_px", "candidate_y_px"])]:
+            for column in columns:
+                table[column] = pd.to_numeric(table[column])
+                if not np.isfinite(table[column]).all():
+                    raise ValueError(f"{column} must contain finite numbers.")
+        if points.plant_id.isna().any() or points.plant_id.duplicated().any() or not points.confidence.between(0, 1).all():
+            raise ValueError("Use unique plant IDs and confidence values between 0 and 1.")
+        for table in (points, candidates):
+            table["row_id"] = table.row_id.str.strip().replace({"": pd.NA, "-1": pd.NA, "-1.0": pd.NA})
+        points["row_id"] = points.row_id.str.replace(r"^(\d+)\.0+$", r"\1", regex=True)
+        candidates["row_id"] = candidates.row_id.str.replace(r"^(\d+)\.0+$", r"\1", regex=True)
+        assigned = points.dropna(subset=["row_id"])
+        if not candidates.row_id.isin(assigned.row_id).all():
+            raise ValueError("Each candidate row_id must match an assigned plant row.")
+    except (ValueError, UnicodeError, pd.errors.ParserError) as exc:
+        raise HTTPException(422, str(exc)) from exc
+    finally:
+        await plants.close()
+        await gaps.close()
+
+    candidates["validation_status"] = "preliminary"
+    candidates["review_status"] = "Preliminary Colab candidate"
+    rows = [{"row_id": row, "detected_plants": len(group), "candidate_intervals": int((candidates.row_id == row).sum()), "status": "Colab assignment"} for row, group in assigned.groupby("row_id")]
+    job = uuid.uuid4().hex[:12]
+    directory = OUTPUT_DIR / job
+    directory.mkdir()
+    reports = {key: f"/results/{job}/{name}" for key, name in [("plants_csv","plants.csv"), ("rows_csv","rows.csv"), ("candidate_gaps_csv","candidate_gaps.csv"), ("json","report.json")]}
+    result = {
+        "job_id": job,
+        "input_filename": plants.filename or "Colab detections",
+        "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "plant_summary": {
+            "plant_count": len(points),
+            "mean_confidence": float(points.confidence.mean()) if len(points) else None,
+        },
+        "row_summary": rows,
+        "candidate_gaps": candidates.to_dict(orient="records"),
+        "analysis_metadata": {
+            "method": "colab_import",
+            "validation_status": "preliminary",
+            "assigned_detection_count": len(assigned),
+            "unassigned_detection_count": len(points) - len(assigned),
+        },
+        "warnings": ["Imported candidate coordinates require visual validation."],
+        "reports": reports,
+    }
+    try:
+        points.to_csv(directory / "plants.csv", index=False)
+        pd.DataFrame(rows, columns=["row_id","detected_plants","candidate_intervals","status"]).to_csv(directory / "rows.csv", index=False)
+        candidates.to_csv(directory / "candidate_gaps.csv", index=False)
+        (directory / "report.json").write_text(json.dumps(result), encoding="utf-8")
+        return save_analysis(result, farmer["id"])
+    except Exception:
+        for name in ("plants.csv", "rows.csv", "candidate_gaps.csv", "report.json"):
+            (directory / name).unlink(missing_ok=True)
+        directory.rmdir()
+        raise
+
 @app.post("/api/crop-gap/analyze")
 async def analyze_crop_gap(file: UploadFile = File(...), farmer: dict = Depends(current_farmer)):
     if not MODEL_PATH.is_file():
@@ -173,7 +250,7 @@ async def analyze_crop_gap(file: UploadFile = File(...), farmer: dict = Depends(
     job_dir.mkdir(parents=True, exist_ok=True)
 
     try:
-        content = await file.read()
+        content = await file.read(MAX_UPLOAD_BYTES + 1)
         if not content:
             raise HTTPException(status_code=400, detail="Uploaded file is empty.")
         if len(content) > MAX_UPLOAD_BYTES:
@@ -182,9 +259,9 @@ async def analyze_crop_gap(file: UploadFile = File(...), farmer: dict = Depends(
         input_path.write_bytes(content)
 
         try:
-            with Image.open(input_path) as check:
+            with Image.open(input_path, formats=("JPEG", "PNG")) as check:
                 check.verify()
-        except (UnidentifiedImageError, OSError):
+        except (UnidentifiedImageError, OSError, ModuleNotFoundError):
             raise HTTPException(status_code=400, detail="File is not a valid image.")
 
         # Imports are deferred so the API health route can start even if model
@@ -228,12 +305,13 @@ async def analyze_crop_gap(file: UploadFile = File(...), farmer: dict = Depends(
                 "center_x_px": float(center[0]),
                 "center_y_px": float(center[1]),
                 "confidence": float(detections["scores"][i]),
+                "row_id": gap_result["row_assignments"][i],
             }
             for i, center in enumerate(detections["centers"])
-        ])
+        ], columns=["plant_id", "center_x_px", "center_y_px", "confidence", "row_id"])
         plants_df.to_csv(job_dir / "plants.csv", index=False)
-        pd.DataFrame(gap_result["rows"]).to_csv(job_dir / "rows.csv", index=False)
-        pd.DataFrame(gap_result["gaps"]).to_csv(job_dir / "candidate_gaps.csv", index=False)
+        pd.DataFrame(gap_result["rows"], columns=["row_id", "detected_plants", "row_slope", "typical_spacing_px", "candidate_intervals", "uncertain_long_intervals", "status"]).to_csv(job_dir / "rows.csv", index=False)
+        pd.DataFrame(gap_result["gaps"], columns=["row_id", "left_x_px", "left_y_px", "right_x_px", "right_y_px", "gap_distance_px", "typical_spacing_px", "distance_ratio", "estimated_missing_positions", "validation_status", "candidate_x_px", "candidate_y_px", "review_status", "review_priority", "severity"]).to_csv(job_dir / "candidate_gaps.csv", index=False)
 
         response = {
             "job_id": job_id,
@@ -246,6 +324,7 @@ async def analyze_crop_gap(file: UploadFile = File(...), farmer: dict = Depends(
             "row_summary": gap_result["rows"],
             "candidate_gaps": gap_result["gaps"],
             "warnings": gap_result["warnings"],
+            "analysis_metadata": gap_result["analysis_metadata"],
             "annotated_image_url": f"/results/{job_id}/{annotated_name}",
             "reports": {
                 "plants_csv": f"/results/{job_id}/plants.csv",

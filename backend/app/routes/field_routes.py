@@ -4,7 +4,8 @@ from datetime import date
 from typing import Literal
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+from backend.app.routes.auth_routes import current_farmer
 from pydantic import BaseModel, Field
 
 from backend.app.services.field_store import (
@@ -46,10 +47,10 @@ def field_health():
 
 
 @router.get("/crop-gap-runs")
-def field_crop_gap_runs(limit: int = 50, offset: int = 0):
+def field_crop_gap_runs(limit: int = 50, offset: int = 0, farmer: dict = Depends(current_farmer)):
     limit = min(max(limit, 1), 100)
     offset = max(offset, 0)
-    items = list_analyses(limit=limit, offset=offset)
+    items = list_analyses(farmer["id"], limit=limit, offset=offset)
     return {"items": items, "total": len(items), "limit": limit, "offset": offset}
 
 
@@ -74,14 +75,14 @@ def field_record_detail(record_id: str):
 
 
 @router.post("/records")
-def create_field_record(request: FieldRecordRequest):
+def create_field_record(request: FieldRecordRequest, farmer: dict = Depends(current_farmer)):
     field_name = request.field_name.strip()
     if not field_name:
         raise HTTPException(status_code=422, detail="Field name cannot be blank.")
 
     crop_analysis = None
     if request.crop_gap_job_id:
-        crop_analysis = get_analysis(request.crop_gap_job_id)
+        crop_analysis = get_analysis(request.crop_gap_job_id, farmer["id"])
         if crop_analysis is None:
             raise HTTPException(status_code=404, detail="Selected crop-gap analysis was not found in saved history.")
 
@@ -111,6 +112,7 @@ def create_field_record(request: FieldRecordRequest):
             "plant_count": summary.get("plant_count"),
             "mean_confidence": summary.get("mean_confidence"),
             "row_count": len(rows),
+            "analysis_metadata": crop_analysis.get("analysis_metadata", {}),
             "candidate_interval_count": len(gaps),
             "annotated_image_url": crop_analysis.get("annotated_image_url"),
             "reports": crop_analysis.get("reports", {}),

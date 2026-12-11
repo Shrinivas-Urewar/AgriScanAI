@@ -1,3 +1,4 @@
+import { authHeaders } from "./authApi.js";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
 async function parseResponse(response) {
@@ -17,7 +18,7 @@ export async function checkFieldApi() {
 }
 
 export async function getFieldCropGapRuns() {
-  return parseResponse(await fetch(`${API_BASE_URL}/api/field/crop-gap-runs?limit=100`));
+  return parseResponse(await fetch(`${API_BASE_URL}/api/field/crop-gap-runs?limit=100`, { headers: authHeaders() }));
 }
 
 export async function getFieldRecords() {
@@ -27,7 +28,7 @@ export async function getFieldRecords() {
 export async function createFieldRecord(payload) {
   return parseResponse(await fetch(`${API_BASE_URL}/api/field/records`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...authHeaders() },
     body: JSON.stringify(payload),
   }));
 }

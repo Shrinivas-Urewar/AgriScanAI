@@ -2,7 +2,35 @@ from __future__ import annotations
 
 from typing import Any
 import numpy as np
-from sklearn.cluster import DBSCAN
+from sklearn.linear_model import RANSACRegressor
+
+
+def _ransac_groups(centers, threshold, minimum, max_slope):
+    """Extract supported near-horizontal lines; leave rejected points unassigned."""
+    remaining = np.arange(len(centers))
+    groups = []
+    while len(remaining) >= minimum:
+        pts = centers[remaining]
+        if np.ptp(pts[:, 0]) <= 0:
+            break
+        model = RANSACRegressor(
+            min_samples=2, residual_threshold=threshold,
+            max_trials=1000, random_state=42,
+            is_model_valid=lambda estimator, x, y: abs(float(estimator.coef_[0])) <= max_slope,
+        )
+        try:
+            model.fit(pts[:, :1], pts[:, 1])
+        except ValueError:
+            break
+        mask = model.inlier_mask_
+        if int(mask.sum()) < minimum:
+            break
+        slope = float(model.estimator_.coef_[0])
+        if abs(slope) > max_slope:
+            break
+        groups.append(remaining[mask].tolist())
+        remaining = remaining[~mask]
+    return sorted(groups, key=lambda inds: float(np.median(centers[inds, 1])))
 
 
 def analyze_gaps(
@@ -20,21 +48,16 @@ def analyze_gaps(
     This does not confirm crop loss. Pixel spacing is not physical spacing.
     """
     centers = np.asarray(detections.get("centers", np.empty((0, 2))), dtype=float)
-    if len(centers) == 0:
-        return {"rows": [], "gaps": [], "warnings": ["No plants detected."]}
-
-    labels = DBSCAN(
-        eps=row_eps_px, min_samples=min_samples
-    ).fit_predict(centers[:, 1].reshape(-1, 1))
-
-    groups: dict[int, list[int]] = {}
-    for i, label in enumerate(labels):
-        if label != -1:
-            groups.setdefault(int(label), []).append(i)
-
-    ordered_groups = sorted(
-        groups.values(), key=lambda inds: float(np.median(centers[inds, 1]))
+    if centers.size == 0:
+        centers = np.empty((0, 2))
+    if centers.ndim != 2 or centers.shape[1] != 2 or not np.isfinite(centers).all():
+        raise ValueError("centers must be finite x/y pairs")
+    if not np.isfinite([row_eps_px, gap_ratio, uncertain_ratio, max_abs_row_slope]).all() or row_eps_px <= 0 or min_plants_per_row < 3 or min_samples < 2 or gap_ratio <= 1 or uncertain_ratio < gap_ratio or max_abs_row_slope < 0:
+        raise ValueError("Invalid row or gap analysis settings")
+    ordered_groups = _ransac_groups(
+        centers, row_eps_px, max(min_samples, min_plants_per_row), max_abs_row_slope
     )
+    assignments = [None] * len(centers)
     rows: list[dict[str, Any]] = []
     gaps: list[dict[str, Any]] = []
     row_id = 0
@@ -47,6 +70,8 @@ def analyze_gaps(
             slope, intercept = 0.0, float(np.median(pts[:, 1]))
 
         row_id += 1
+        for index in inds:
+            assignments[index] = row_id
         row_result: dict[str, Any] = {
             "row_id": row_id,
             "detected_plants": int(len(pts)),
@@ -104,6 +129,9 @@ def analyze_gaps(
                 "typical_spacing_px": typical,
                 "distance_ratio": ratio,
                 "estimated_missing_positions": max(1, round(ratio) - 1),
+                "validation_status": "preliminary",
+                "candidate_x_px": float((p1[0] + p2[0]) / 2),
+                "candidate_y_px": float((p1[1] + p2[1]) / 2),
             }
 
             if ratio > uncertain_ratio:
@@ -127,4 +155,23 @@ def analyze_gaps(
         "Missed plant detections can create false gap candidates.",
         "Current method is intended for mostly horizontal, parallel rows.",
     ]
-    return {"rows": rows, "gaps": gaps, "warnings": warnings}
+    unassigned = [i + 1 for i, row in enumerate(assignments) if row is None]
+    if not len(centers):
+        warnings.append("No plants detected.")
+    if unassigned:
+        warnings.append(f"{len(unassigned)} detections are unassigned; no gaps are inferred from them.")
+    return {
+        "rows": rows, "gaps": gaps, "warnings": warnings,
+        "row_assignments": assignments,
+        "analysis_metadata": {
+            "method": "sequential_ransac", "validation_status": "preliminary",
+            "assigned_detection_count": len(centers) - len(unassigned),
+            "unassigned_detection_count": len(unassigned),
+            "unassigned_plant_ids": unassigned,
+            "parameters": {"residual_threshold_px": row_eps_px,
+                           "min_plants_per_row": max(min_samples, min_plants_per_row),
+                           "max_abs_row_slope": max_abs_row_slope,
+                           "gap_ratio": gap_ratio, "uncertain_ratio": uncertain_ratio,
+                           "random_state": 42},
+        },
+    }
