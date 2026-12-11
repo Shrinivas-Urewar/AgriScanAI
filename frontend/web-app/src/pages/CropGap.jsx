@@ -77,21 +77,6 @@ export default function CropGap() {
     setFile(nextFile);
   }
 
-  async function submitColab(event) {
-    event.preventDefault();
-    const files = new FormData(event.currentTarget);
-    setLoading(true);
-    setError("");
-    setResult(null);
-    try {
-      setResult(await importColabReport(files));
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setLoading(false);
-    }
-  }
-
   async function submit(event) {
     event.preventDefault();
     if (!file) {

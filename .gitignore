@@ -15,6 +15,7 @@ build/
 storage/uploads/*
 storage/results/*
 storage/crop_gap_results/*
+storage/disease_uploads/*
 ai/**/dataset/raw/*
 ai/**/dataset/processed/*
 ai/**/models/*
